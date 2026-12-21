@@ -66,9 +66,13 @@ test("resubmitting a forked message does not expand its instructions or mentions
   assert.equal(prepare(saved, commands), saved);
 });
 
-test("compact only the additional Pi blocks at the start of displayed user text", () => {
-  assert.equal(compact(review + "\n\nCheck the diff."), "[skill] code-review\n\nCheck the diff.");
+test("show the prompt without labels or instructions for additional skills", () => {
+  const text = "Use /plan, /code-review and /retro.";
+  const afterFirst = prepare(text, commands).slice("/skill:plan ".length);
+  assert.equal(compact(afterFirst), text);
+  assert.equal(compact(review + "\n\nCheck the diff."), "Check the diff.");
   assert.equal(compact("Example:\n" + review), "Example:\n" + review);
+  assert.equal(compact("[skill] typed by the user"), "[skill] typed by the user");
 });
 
 test("read the current file again on the next invocation", () => {

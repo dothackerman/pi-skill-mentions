@@ -46,15 +46,12 @@ export function prepare(text: string, commands: SlashCommandInfo[]) {
   return body ? native + " " + body : native;
 }
 
-// Pi has already folded the first block. Only change the remaining terminal text.
+// Pi renders the first skill separately. Hide the rest in the terminal only.
 export function compact(text: string) {
-  const labels: string[] = [];
-  let remaining = text;
-  while (remaining.startsWith("<skill ")) {
-    const skill = parseSkillBlock(remaining);
+  while (text.startsWith("<skill ")) {
+    const skill = parseSkillBlock(text);
     if (!skill || !skill.content.startsWith("References are relative to ")) break;
-    labels.push("[skill] " + skill.name);
-    remaining = skill.userMessage ?? "";
+    text = skill.userMessage ?? "";
   }
-  return [...labels, remaining].filter(Boolean).join("\n\n");
+  return text;
 }

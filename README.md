@@ -35,7 +35,9 @@ A leading command or prompt template keeps its arguments. If a name conflicts, u
 
 The extension turns the first mention into a native skill command. It adds the other skill instructions to the same input, each with its own reference directory. Pi handles the queue and saves one user message with the full instructions. Later prompts read the files again.
 
-Pi can expand the first skill in the transcript. The extension shows additional skills as compact labels. The labels affect only the display. When you use `/fork`, Pi restores the expanded text. Resubmitting it preserves the existing skill blocks. To load updated instructions, start a fresh prompt.
+Pi displays the first skill separately. The extension hides additional skill blocks in the terminal so the prompt stays readable. The model and session history still receive all the instructions.
+
+When you use `/fork`, Pi restores the expanded text. Resubmitting it preserves the existing skill blocks. To load updated instructions, start a fresh prompt.
 
 ## Development
 
